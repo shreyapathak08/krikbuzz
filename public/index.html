@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Krikbuzz Live</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#2a1238">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--jamun:#2a1238;--deep:#1a0a25;--plum:#43205a;--mango:#ffb224;--guava:#ff5c7a;--mint:#5ee6b0;--lassi:#fff4e2;--mute:#c3aacd}
+*{box-sizing:border-box;margin:0}body{background:var(--deep);color:var(--lassi);font:16px/1.45 'Bricolage Grotesque',system-ui,sans-serif;max-width:640px;margin:auto;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;background:var(--jamun);padding:calc(12px + env(safe-area-inset-top)) 16px 14px;border-radius:0 0 36px 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#score{font-size:clamp(64px,22vw,104px);font-weight:800;font-stretch:75%;line-height:.95;color:var(--mango)}
+.beads{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.bead{flex:none;width:34px;height:34px;border-radius:50%;background:var(--plum);display:grid;place-items:center;font-weight:700}
+.r4{background:var(--mint);color:var(--deep)}.r6{background:var(--mango);color:var(--deep)}.W{background:var(--guava);color:var(--deep)}
+main{padding:14px 16px}section{display:none}section.on{display:block}h2{font-size:20px;margin:18px 0 8px}
+li{list-style:none;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--plum)}ul{padding:0}small,.mute{color:var(--mute)}
+input,button{font:inherit;border-radius:999px;border:2px solid var(--plum);background:var(--jamun);color:var(--lassi);padding:10px 16px;min-height:44px}
+input{width:100%}button{cursor:pointer;font-weight:700}.go{background:var(--mango);border-color:var(--mango);color:var(--deep)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}form{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}form input{flex:1}
+#bars{display:flex;align-items:flex-end;gap:3px;height:80px}#bars i{flex:1;max-width:28px;background:var(--mango);border-radius:6px 6px 0 0}
+meter{width:100%;height:12px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);background:var(--jamun);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;padding:6px 2px}nav [aria-selected=true]{background:var(--lassi);color:var(--jamun)}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:600px;margin:auto;background:var(--lassi);color:var(--deep);padding:12px 16px;border-radius:14px;z-index:3}
+.float{position:fixed;bottom:80px;font-size:32px;animation:up 1.6s forwards;pointer-events:none}@keyframes up{to{transform:translateY(-240px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.float{animation:none;display:none}}
+</style></head><body>
+<header><div class="row"><b id="team">Loading match…</b><small id="net" role="status">Connecting</small></div>
+<div class="row"><div id="score">–</div><div style="text-align:right"><div id="overs"></div><small id="rr"></small><br><small id="need"></small></div></div>
+<div class="beads" id="beads" aria-label="This over"></div><div id="win" hidden><small id="wintext"></small><meter id="meter" min="0" max="100" aria-label="Chase win chance"></meter></div></header>
+<main>
+<section id="live" class="on"><div class="row"><div id="crease"></div><button id="alerts">Wicket alerts</button></div>
+<div id="sum"></div><h2>Runs per over</h2><div id="bars" role="img" aria-label="Runs per over chart"></div>
+<h2>Ball by ball</h2><ul id="feed"><li id="empty" class="mute">Waiting for the first ball.</li></ul>
+<div class="row" id="reacts"></div></section>
+<section id="predict"><h2 id="ptitle">Next over</h2><p class="mute">10 points for the right range, 3 for the one beside it.</p><form id="picks"><button type="button" data-b="0-5">0–5 runs</button><button type="button" data-b="6-10">6–10 runs</button><button type="button" data-b="11+">11+ runs</button></form></section>
+<section id="chat"><h2>Fan chat</h2><ul id="msgs"></ul><form id="say"><input aria-label="Message" maxlength="200" placeholder="Say something about the match" required><button class="go">Send</button></form></section>
+<section id="ask"><h2>Ask the match</h2><form id="askf"><input id="qn" aria-label="Question" placeholder="Who is the top scorer?" required><button type="button" id="mic">Speak</button><button class="go">Ask</button></form><ul id="answers" aria-live="polite"></ul></section>
+<section id="board"><h2>Leaderboard</h2><ul id="ranks"></ul></section>
+<section id="account"><h2>Join to play and chat</h2><form id="login"><input name="name" placeholder="Name (new accounts)" aria-label="Name" autocomplete="name"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" minlength="6" placeholder="Password" aria-label="Password" required><button class="go" value="signup">Create account</button><button value="login">Log in</button></form></section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<nav role="tablist"></nav>
+<script src="/app.js"></script></body></html>
